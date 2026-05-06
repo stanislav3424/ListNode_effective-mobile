@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="ListNode_effective-mobile/ListNode_effective-mobile.vcxproj" Id="499b759e-fe70-4cc1-ac4e-ee88ae29e6e6" />
+</Solution>
