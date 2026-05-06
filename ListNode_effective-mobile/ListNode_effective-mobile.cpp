@@ -1,30 +1,62 @@
-﻿// ListNode_effective-mobile.cpp : Этот файл содержит функцию "main". Здесь начинается и заканчивается выполнение программы.
-//
-
+﻿
 #include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+#include <bitset>
+#include "ListSerialization.h"
 
-struct ListNode
-{                               // ListNode модифицировать нельзя
-    ListNode*   prev = nullptr; // указатель на предыдущий элемент или nullptr
-    ListNode*   next = nullptr;
-    ListNode*   rand = nullptr; // указатель на произвольный элемент данного списка, либо `nullptr`
-    std::string data;           // произвольные пользовательские данные
-};
+#define INDEX_NONE -1
 
 int main()
 {
+    ListSerialization List;
+    std::vector<std::pair<std::string, int>> Pairs;
 
-    std::cout << "Hello World!\n";
+    // Read data from inlet.in
+    std::ifstream InFile("inlet.in");
+    if (!InFile.is_open())
+        return 1;
+    for (std::string Line; std::getline(InFile, Line);)
+    {
+        if (Line.empty())
+            break;
+
+        std::string Data;
+        int         RandIndex = INDEX_NONE;
+        for (size_t Index = 0; Index < Line.size(); ++Index)
+            if (Line[Index] == ';')
+            {
+                Data      = Line.substr(0, Index);
+                RandIndex = std::stoi(Line.substr(Index + 1));
+                Pairs.push_back(std::pair<std::string, int>(Data, RandIndex));
+                break;
+            }
+    }
+
+    // Add nodes to list
+    for (auto& Pair : Pairs)
+        auto Index = List.Add(Pair.first);
+
+    int CurrentIndex = 0;
+    for (auto& Pair : Pairs)
+    {
+        List.SetRandByIndex(CurrentIndex, Pair.second);
+        ++CurrentIndex;
+    }
+        
+    // Write bit data to outlet.out
+    std::ofstream OutFile("outlet.out");
+    if (!OutFile.is_open())
+        return 2;
+    
+    auto SerializeStr = List.Serialize();
+
+    for (auto const& Char : SerializeStr)
+        OutFile << std::bitset<8>(Char).to_string();
+
+    // For debug
+    //std::cout << SerializeStr;
+
+    return 0;
 }
-
-// Запуск программы: CTRL+F5 или меню "Отладка" > "Запуск без отладки"
-// Отладка программы: F5 или меню "Отладка" > "Запустить отладку"
-
-// Советы по началу работы
-//   1. В окне обозревателя решений можно добавлять файлы и управлять ими.
-//   2. В окне Team Explorer можно подключиться к системе управления версиями.
-//   3. В окне "Выходные данные" можно просматривать выходные данные сборки и другие сообщения.
-//   4. В окне "Список ошибок" можно просматривать ошибки.
-//   5. Последовательно выберите пункты меню "Проект" > "Добавить новый элемент", чтобы создать файлы кода, или "Проект"
-//   > "Добавить существующий элемент", чтобы добавить в проект существующие файлы кода.
-//   6. Чтобы снова открыть этот проект позже, выберите пункты меню "Файл" > "Открыть" > "Проект" и выберите SLN-файл.
